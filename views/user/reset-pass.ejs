@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DOT · Reset Password</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0f1e 0%, #070a14 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .reset-card {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(18, 22, 38, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 2.5rem;
+            padding: 2.5rem 2rem 2.2rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.6),
+                        0 0 0 1px rgba(80, 110, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #FFFFFF 0%, #8ba2ff 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .input-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #9ca8e0;
+            margin-bottom: 0.4rem;
+        }
+
+        .input-field {
+            width: 100%;
+            background: #0f1322;
+            border: 1.5px solid #262e4a;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.2rem;
+            font-size: 0.95rem;
+            color: #f5f7ff;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: #7c95ff;
+            box-shadow: 0 0 0 3px rgba(124, 149, 255, 0.2);
+        }
+
+        .reset-btn {
+            width: 100%;
+            background: linear-gradient(100deg, #6b86ff, #3f57db);
+            border: none;
+            border-radius: 1.8rem;
+            padding: 0.9rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            box-shadow: 0 6px 14px rgba(63, 87, 219, 0.35);
+            transition: 0.15s;
+        }
+
+        .reset-btn:hover {
+            background: linear-gradient(100deg, #7c95ff, #526cf0);
+        }
+
+        .reset-btn:active {
+            transform: scale(0.97);
+        }
+
+        .auth-links {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 13px;
+            color: #8e9acb;
+        }
+
+        .auth-links a {
+            color: #7c93ff;
+            text-decoration: none;
+        }
+
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f253f;
+            color: #cddcff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            border: 1px solid #4e619b;
+            opacity: 0;
+            transition: 0.2s;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="reset-card">
+
+    <div class="brand">
+        <div class="logo">DOT</div>
+    </div>
+
+    <div class="input-group">
+        <label class="input-label">NEW PASSWORD</label>
+        <input type="password" id="password" class="input-field" placeholder="Enter new password">
+    </div>
+
+    <div class="input-group">
+        <label class="input-label">CONFIRM PASSWORD</label>
+        <input type="password" id="confirmPassword" class="input-field" placeholder="Confirm password">
+    </div>
+
+    <button class="reset-btn" id="resetBtn">Reset Password →</button>
+
+    <div class="auth-links">
+        <a href="/login">Back to Login</a>
+    </div>
+</div>
+
+<div class="toast" id="toast">DOT</div>
+
+<script>
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const btn = document.getElementById('resetBtn');
+    const toast = document.getElementById('toast');
+
+    function show(msg, err = false) {
+        toast.style.opacity = '1';
+        toast.style.background = err ? '#2a1f2f' : '#1f253f';
+        toast.style.border = err ? '1px solid #ff7a6e' : '1px solid #4e619b';
+        toast.textContent = msg;
+
+        setTimeout(() => toast.style.opacity = '0', 2000);
+    }
+
+async function reset() {
+    const pass = password.value.trim();
+    const confirm = confirmPassword.value.trim();
+
+    if (!pass || !confirm) {
+        return show('❌ Fill all fields', true);
+    }
+
+    if (pass.length < 6) {
+        return show('❌ Password too short', true);
+    }
+
+    if (pass !== confirm) {
+        return show('❌ Passwords do not match', true);
+    }
+
+    try {
+        const res = await fetch(window.location.pathname, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                password: pass,
+                confirmPassword: confirm   // 👈 اینو اضافه کن
+            })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || data.success === false) {
+            return show(data.message || 'Reset failed', true);
+        }
+
+        show('✅ Password updated');
+
+        setTimeout(() => {
+            window.location.href = '/login';
+        }, 900);
+
+    } catch (e) {
+        show('❌ Server error', true);
+    }
+}
+    btn.addEventListener('click', reset);
+
+    [password, confirmPassword].forEach(i => {
+        i.addEventListener('keypress', e => {
+            if (e.key === 'Enter') reset();
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DOT · Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0f1e 0%, #070a14 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .register-card {
+            max-width: 520px;
+            width: 100%;
+            background: rgba(18, 22, 38, 0.94);
+            backdrop-filter: blur(8px);
+            border-radius: 2.5rem;
+            padding: 2.2rem 2rem 2rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(80, 110, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-link {
+            color: #8e9acb;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            padding: 0.3rem 0;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: #b3c1ff;
+        }
+
+        .nav-link.active {
+            color: #7c95ff;
+            border-bottom: 2px solid #7c95ff;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #FFFFFF 0%, #8ba2ff 80%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #9ca8e0;
+            margin-bottom: 0.4rem;
+        }
+
+        .input-field {
+            width: 100%;
+            background: #0f1322;
+            border: 1.5px solid #262e4a;
+            border-radius: 1.2rem;
+            padding: 0.85rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #f5f7ff;
+            font-family: 'Inter', monospace;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: #7c95ff;
+            box-shadow: 0 0 0 3px rgba(124, 149, 255, 0.2);
+        }
+
+        .input-field::placeholder {
+            color: #4a547c;
+            font-weight: 400;
+        }
+
+        .register-btn {
+            width: 100%;
+            background: linear-gradient(100deg, #6b86ff, #3f57db);
+            border: none;
+            border-radius: 1.8rem;
+            padding: 0.9rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: 0.15s ease;
+            font-family: 'Inter', sans-serif;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 6px 14px rgba(63, 87, 219, 0.35);
+        }
+
+        .register-btn:active {
+            transform: scale(0.97);
+        }
+
+        .register-btn:hover {
+            background: linear-gradient(100deg, #7c95ff, #526cf0);
+            cursor: pointer;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #8992c5;
+        }
+
+        .login-link a {
+            color: #b3c1ff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .login-link a:hover {
+            color: #d6e0ff;
+            text-decoration: underline;
+        }
+
+        .demo-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f253f;
+            backdrop-filter: blur(12px);
+            color: #cddcff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            z-index: 1000;
+            border: 1px solid #4e619b;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            opacity: 0;
+        }
+
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 1.5rem;
+            }
+            .logo {
+                font-size: 2rem;
+            }
+            .navbar {
+                gap: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="register-card">
+    <div class="navbar">
+        <a class="nav-link" id="navHome">Home</a>
+        <a class="nav-link" id="navHistory">History</a>
+        <a class="nav-link active" id="navLogin">Login</a>
+    </div>
+
+    <div class="brand">
+        <div class="logo">DOT</div>
+    </div>
+
+
+
+        <div class="input-group">
+            <label class="input-label">Username</label>
+            <input
+                type="text"
+                id="regUsername"
+                name="username"
+                class="input-field"
+                placeholder="Choose a username"
+                autocomplete="off"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">Email</label>
+            <input
+                type="email"
+                id="regEmail"
+                name="email"
+                class="input-field"
+                placeholder="your@email.com"
+                autocomplete="off"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">Password</label>
+            <input
+                type="password"
+                id="regPassword"
+                name="password"
+                class="input-field"
+                placeholder="Create a password"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">Confirm Password</label>
+            <input
+                type="password"
+                id="regConfirmPassword"
+                name="confirmPassword"
+                class="input-field"
+                placeholder="Confirm your password"
+                required>
+        </div>
+
+        <button id="registerBtn" type="button" class="register-btn">
+            Register →
+        </button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="/login">Login here</a>
+    </div>
+</div>
+
+<div id="toastMsg" class="demo-toast">
+    ✨ DOT · join the network
+</div>
+
+<script>
+        const registerBtn = document.getElementById('registerBtn');
+
+        const navHome = document.getElementById('navHome');
+        const navHistory = document.getElementById('navHistory');
+        const navLogin = document.getElementById('navLogin');
+        
+        const usernameInput = document.getElementById('regUsername');
+        const emailInput = document.getElementById('regEmail');
+        const passwordInput = document.getElementById('regPassword');
+        const confirmInput = document.getElementById('regConfirmPassword');
+        const toast = document.getElementById('toastMsg');
+
+        function showMessage(text, isError = false) {
+            toast.style.backgroundColor = isError ? '#2a1f2f' : '#1f253f';
+            toast.style.border = isError ? '1px solid #ff7a6e' : '1px solid #4e619b';
+            toast.style.color = isError ? '#ffcdc5' : '#cddcff';
+            toast.textContent = text;
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2500);
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            return re.test(email);
+        }
+
+        
+async function handleRegister() {
+    const username = usernameInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    const confirmPassword = confirmInput.value;
+
+    if (!username) {
+        showMessage('❌ Username is required', true);
+        return;
+    }
+    if (username.length < 3) {
+        showMessage('❌ Username must be at least 3 characters', true);
+        return;
+    }
+    if (!email) {
+        showMessage('❌ Email address is required', true);
+        return;
+    }
+    if (!validateEmail(email)) {
+        showMessage('❌ Please enter a valid email address', true);
+        return;
+    }
+    if (!password) {
+        showMessage('❌ Password cannot be empty', true);
+        return;
+    }
+    if (password.length < 6) {
+        showMessage('❌ Password must be at least 6 characters', true);
+        return;
+    }
+    if (password !== confirmPassword) {
+        showMessage('❌ Passwords do not match', true);
+        return;
+    }
+
+    try {
+        const res = await fetch('/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username,
+                email,
+                password,
+                confirmPassword
+            })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            showMessage('❌ ' + (data.message || 'Error'), true);
+            return;
+        }
+
+        showMessage('✅ Registration successful! Redirecting...');
+
+        setTimeout(() => {
+            window.location.href = data.redirect;
+        }, 1000);
+
+    } catch (err) {
+        showMessage('❌ Server error', true);
+    }
+}
+
+        function handleNavHome() {
+            showMessage('🏠 Home page - URL shortener');
+        }
+        
+        function handleNavHistory() {
+            showMessage('📜 History - Your shortened links will appear here');
+        }
+        
+        function handleNavLogin() {
+            showMessage('🔐 Login page');
+        }
+        
+        function handleLoginHere() {
+            showMessage('🔐 Redirecting to login...');
+        }
+
+        registerBtn.addEventListener('click', handleRegister);
+        const loginHereLink = document.querySelector('.login-link a');
+        navHome.addEventListener('click', handleNavHome);
+        navHistory.addEventListener('click', handleNavHistory);
+        navLogin.addEventListener('click', handleNavLogin);
+
+        const inputs = [usernameInput, emailInput, passwordInput, confirmInput];
+        inputs.forEach(input => {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleRegister();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

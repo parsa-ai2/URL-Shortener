@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOT · Forgot Password</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: Inter, system-ui;
+    min-height: 100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(145deg, #0a0e1a, #050812);
+}
+
+.card {
+    width:100%;
+    max-width:420px;
+    padding:35px;
+    border-radius:25px;
+    background: rgba(18,22,38,0.92);
+    border:1px solid #2a3150;
+    text-align:center;
+}
+
+.logo {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(135deg,#fff,#7c93ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color:white;
+    margin-bottom:10px;
+}
+
+p {
+    color:#8e9acb;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.input {
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:1px solid #2a3150;
+    background:#0b0f1c;
+    color:white;
+    margin-bottom:12px;
+    outline:none;
+}
+
+.input:focus {
+    border-color:#7c93ff;
+}
+
+.btn {
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background: linear-gradient(105deg,#6f8aff,#445cdb);
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.btn:hover {
+    opacity:0.9;
+}
+
+.link {
+    margin-top:15px;
+    font-size:13px;
+}
+
+.link a {
+    color:#7c93ff;
+    text-decoration:none;
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0,255,150,0.1);
+    border: 1px solid rgba(0,255,150,0.3);
+    color: #7dffbf;
+    font-size: 14px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">DOT</div>
+
+    <h2>Forgot Password</h2>
+    <p>Enter your email and we will send reset link</p>
+
+<% if (message) { %>
+    <div class="message">
+<%= message %>
+    </div>
+<% } %>    
+
+    <form method="POST" action="/forget">
+        <input class="input" type="email" name="email" placeholder="Email address" required>
+        <button class="btn" type="submit">Send Reset Link</button>
+    </form>
+
+    <div class="link">
+        <a href="/login">Back to Login</a>
+    </div>
+
+</div>
+
+</body>
+</html>

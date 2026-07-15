@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOT · URL Shortener</title>
+
+<style>
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    background: linear-gradient(145deg, #0a0e1a 0%, #050812 100%);
+    font-family: Inter, system-ui;
+    min-height: 100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.card {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(12,16,28,0.95);
+    border-radius: 25px;
+    padding: 40px;
+    border: 1px solid #2a3150;
+    text-align: center;
+}
+
+.logo {
+    font-size: 40px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid #2a3150;
+    background: #0b0f1c;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 20px;
+    border: none;
+    background: linear-gradient(105deg, #6f8aff, #445cdb);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #0b0f1c;
+    border-radius: 15px;
+    border: 1px solid #2a3150;
+    color: white;
+}
+
+.result a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.result a:hover {
+    color: #7c93ff;
+}
+
+.link-box {
+    margin-top: 15px;
+    background: #0b0f1c;
+    border: 1px solid #2a3150;
+    padding: 12px;
+    border-radius: 15px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+#shortLink {
+    color: #6160bb;
+    font-family: monospace;
+    font-size: 14px;
+    word-break: break-all;
+    flex: 1;
+}
+
+.copy-btn {
+    background: linear-gradient(105deg, #6f8aff, #445cdb);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.copy-btn:hover {
+    opacity: 0.9;
+}
+
+.copy-btn.copied {
+    background: #2a7f4b;
+}
+.floating-history {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: linear-gradient(100deg, #6b86ff, #3f57db);
+    color: white;
+
+    font-size: 1.4rem;
+    text-decoration: none;
+
+    box-shadow: 0 10px 25px rgba(63, 87, 219, 0.4);
+    transition: 0.2s;
+}
+
+.floating-history:hover {
+    transform: scale(1.1);
+}
+.floating-profile {
+    position: fixed;
+    bottom: 20px;
+    right: 85px; /* کنار history */
+    
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: linear-gradient(100deg, #6b86ff, #3f57db);
+    color: white;
+
+    font-size: 1.4rem;
+    text-decoration: none;
+
+    box-shadow: 0 10px 25px rgba(63, 87, 219, 0.4);
+    transition: 0.2s;
+}
+
+.floating-profile:hover {
+    transform: scale(1.1);
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    
+    <a href="/profile" class="floating-profile">👤</a>
+    
+    <div class="logo">DOT</div>
+
+    <a href="/history" class="floating-history">📜</a>
+
+    <form method="POST" action="/">
+        <input class="input" type="url" name="original_url" placeholder="https://example.com" required>
+        <button class="btn">⚡ Shorten</button>
+    </form>
+
+    <% if (key) { %>
+        <div class="result">
+
+            🎉 Your short link:
+
+            <div class="link-box">
+                
+            <div id="shortLink">
+                
+                <a href="http://localhost:3000/u/<%= key %>" target="_blank" rel="noopener noreferrer">
+                    http://localhost:3000/u/<%= key %>
+                </a>
+
+            </div>
+
+                <button class="copy-btn" onclick="copyLink()">
+                    Copy
+                </button>
+
+            </div>
+
+        </div>
+
+        <script>
+            function copyLink() {
+                const text = document.getElementById("shortLink").innerText;
+
+                navigator.clipboard.writeText(text).then(() => {
+                    const btn = document.querySelector(".copy-btn");
+                    btn.innerText = "Copied!";
+                    btn.classList.add("copied");
+
+                    setTimeout(() => {
+                        btn.innerText = "Copy";
+                        btn.classList.remove("copied");
+                    }, 1500);
+                });
+            }
+        </script>
+    <% } %>
+
+</div>
+
+</body>
+</html>

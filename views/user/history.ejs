@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DOT · History</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0f1e 0%, #070a14 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            padding: 1.5rem;
+            color: #f5f7ff;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #fff 0%, #8ba2ff 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn {
+            background: linear-gradient(100deg, #6b86ff, #3f57db);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 1.2rem;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: linear-gradient(100deg, #7c95ff, #526cf0);
+        }
+
+        /* CARD */
+        .card {
+            background: rgba(18, 22, 38, 0.92);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 30px 50px -20px rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+        }
+
+        .title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #b3c1ff;
+        }
+
+        /* HISTORY ITEM */
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 1rem;
+            border-radius: 1rem;
+            background: #0f1322;
+            border: 1px solid #262e4a;
+            margin-bottom: 0.8rem;
+            transition: 0.2s;
+        }
+
+        .item:hover {
+            border-color: #7c95ff;
+            transform: translateY(-1px);
+        }
+
+        .link {
+            font-size: 0.9rem;
+            color: #f5f7ff;
+            word-break: break-all;
+        }
+
+        .short {
+            color: #7c95ff;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 2rem;
+            color: #8e9acb;
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+            .item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div class="logo">DOT</div>
+        <button class="btn" onclick="window.location.href='/'">Home</button>
+    </div>
+
+    <div class="card">
+        <div class="title">📜 Your History</div>
+
+        <% if (!history || history.length === 0) { %>
+            <div class="empty">No history yet</div>
+        <% } else { %>
+
+            <% history.forEach(item => { %>
+                <div class="item">
+                    <div class="link"><%= item.originalUrl %></div>
+                    <div class="short"><%= item.shortUrl %></div>
+                </div>
+            <% }) %>
+
+        <% } %>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DOT · Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0f1e 0%, #070a14 100%);
+            font-family: 'Inter', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .profile-card {
+            max-width: 540px;
+            width: 100%;
+            background: rgba(18, 22, 38, 0.94);
+            backdrop-filter: blur(8px);
+            border-radius: 2.5rem;
+            padding: 2.2rem 2rem 2rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(80, 110, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-link {
+            color: #8e9acb;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            padding: 0.3rem 0;
+        }
+
+        .nav-link:hover {
+            color: #b3c1ff;
+        }
+
+        .nav-link.active {
+            color: #7c95ff;
+            border-bottom: 2px solid #7c95ff;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #FFFFFF 0%, #8ba2ff 80%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #9ca8e0;
+            margin-bottom: 0.4rem;
+        }
+
+        .input-field {
+            width: 100%;
+            background: #0f1322;
+            border: 1.5px solid #262e4a;
+            border-radius: 1.2rem;
+            padding: 0.85rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #f5f7ff;
+            font-family: 'Inter', monospace;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: #7c95ff;
+            box-shadow: 0 0 0 3px rgba(124, 149, 255, 0.2);
+        }
+
+        .readonly-field {
+            background: #0a0e18;
+            border-color: #1f253e;
+            color: #8e9acb;
+            cursor: not-allowed;
+        }
+
+        .save-btn {
+            width: 100%;
+            background: linear-gradient(100deg, #6b86ff, #3f57db);
+            border: none;
+            border-radius: 1.8rem;
+            padding: 0.9rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: 0.15s ease;
+            margin-top: 0.5rem;
+            box-shadow: 0 6px 14px rgba(63, 87, 219, 0.35);
+        }
+
+        .save-btn:hover {
+            background: linear-gradient(100deg, #7c95ff, #526cf0);
+        }
+
+        .demo-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f253f;
+            backdrop-filter: blur(12px);
+            color: #cddcff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            z-index: 1000;
+            border: 1px solid #4e619b;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            opacity: 0;
+        }
+
+        @media (max-width: 480px) {
+            .profile-card {
+                padding: 1.5rem;
+            }
+            .logo {
+                font-size: 2rem;
+            }
+            .navbar {
+                gap: 1.2rem;
+            }
+        }
+
+.error-box {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 12px 16px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    animation: pop 0.25s ease;
+    color: #fff !important;
+}
+
+.error-box * {
+    color: #fff !important;
+}
+
+
+
+    @keyframes pop {
+        from {
+            transform: scale(0.95);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+    </style>
+</head>
+<body>
+<div class="profile-card">
+
+    <div class="navbar">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/history" class="nav-link">History</a>
+        <a href="/profile" class="nav-link active">Profile</a>
+    </div>
+
+    <div class="brand">
+        <div class="logo">DOT</div>
+    </div>
+
+    <form method="POST" action="/profile">
+
+        <% if (error) { %>
+        <div class="error-box">
+
+            <% if (error === 'password_mismatch') { %>
+                ❌ Passwords do not match
+
+            <% } else if (error === 'password_short') { %>
+                ❌ Password must be at least 6 characters
+
+            <% } else if (error === 'password_required') { %>
+                ❌ Both password fields are required
+
+            <% } else if (error === 'username_taken') { %>
+                ❌ This username is already taken
+
+            <% } else if (error === 'email_taken') { %>
+                ❌ This email is already used
+
+            <% } else { %>
+                ❌ Something went wrong
+            <% } %>
+
+        </div>
+        <% } %>
+            
+
+        <div class="input-group">
+            <label class="input-label">USERNAME</label>
+            <input
+                type="text"
+                class="input-field"
+                name="username"
+                value="<%= username %>"
+            >
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">EMAIL</label>
+            <input
+                type="email"
+                class="input-field"
+                name="email"
+                value="<%= email %>"
+            >
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">NEW PASSWORD (OPTIONAL)</label>
+            <input
+                type="password"
+                name="password"
+                class="input-field"
+                placeholder="Enter new password"
+            >
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">CONFIRM NEW PASSWORD</label>
+            <input
+                type="password"
+                name="confirmPassword"
+                class="input-field"
+                placeholder="Confirm new password"
+            >
+        </div>
+
+        <button type="submit" class="save-btn">Save</button>
+
+    </form>
+
+</div>
+
+<div id="toastMsg" class="demo-toast">
+    DOT · profile updated
+</div>
+S
+
+    <script>
+        const saveBtn = document.getElementById('saveBtn');
+        const newPassword = document.getElementById('newPassword');
+        const confirmNewPassword = document.getElementById('confirmNewPassword');
+        const toast = document.getElementById('toastMsg');
+
+        function showMessage(text, isError = false) {
+            toast.style.backgroundColor = isError ? '#2a1f2f' : '#1f253f';
+            toast.style.border = isError ? '1px solid #ff7a6e' : '1px solid #4e619b';
+            toast.style.color = isError ? '#ffcdc5' : '#cddcff';
+            toast.textContent = text;
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2500);
+        }
+
+        function handleSave() {
+            const password = newPassword.value;
+            const confirm = confirmNewPassword.value;
+
+            if (password || confirm) {
+                if (password.length > 0 && password.length < 6) {
+                    showMessage('❌ Password must be at least 6 characters', true);
+                    return;
+                }
+                if (password !== confirm) {
+                    showMessage('❌ Passwords do not match', true);
+                    return;
+                }
+                showMessage('✅ Password updated successfully!');
+                newPassword.value = '';
+                confirmNewPassword.value = '';
+            } else {
+                showMessage('ℹ️ No changes were made');
+            }
+        }
+
+        saveBtn.addEventListener('click', handleSave);
+    </script>
+</body>
+</html>
